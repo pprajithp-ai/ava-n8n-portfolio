@@ -146,7 +146,7 @@ Planned documentation:
 
 ## Author
 
-**Prajith P.**  
+**Dr Prajith P.**  
 Cybersecurity practitioner focused on vulnerability assessment, security automation and Python-based security tooling.
 
 - GitHub: [@pprajithp-ai](https://github.com/pprajithp-ai)
