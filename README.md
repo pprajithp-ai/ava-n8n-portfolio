@@ -136,11 +136,11 @@ AVA is intended for **authorised security assessment and educational use only**.
 
 This repository is initially a documentation and portfolio record. Workflow exports, source code, configuration examples and sample reports will be added only after checking them for credentials, personal information, internal network details and other sensitive data.
 
-Planned documentation:
+Documentation:
 
-- `docs/architecture.md` — system components and data flow.
-- `docs/development-history.md` — milestones and engineering decisions.
-- `docs/security-and-responsible-use.md` — safe operating principles.
+- [Architecture](docs/architecture.md) — system components and data flow.
+- [Development history](docs/development-history.md) — milestones and engineering decisions.
+- [Security and responsible use](docs/security-and-responsible-use.md) — safeguards, limitations and safe operating principles.
 - `docs/devlog/` — dated development progress entries.
 - `examples/` — sanitised examples, if suitable for publication.
 
