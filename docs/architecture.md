@@ -45,7 +45,7 @@ Webhook
   → Combine PDF Files
   → Prepare Merge PDFs
   → Merge PDFs
-  → Rename PDF
+  → Rename PDF1
   → Notification
 ~~~
 
