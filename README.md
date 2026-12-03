@@ -33,7 +33,7 @@ Webhook
       → Wait
       → NVD Vulnerability Lookup
       → Process CVE Results
-  → Validate CPE / Verifier
+  → Validate CPE / Version
   → Filter Applicable Findings
   → Aggregate Findings
   → AI Security Analysis (Gemini)
@@ -72,7 +72,7 @@ The architecture is organised into five functional layers:
 
 ### Runtime authorisation
 
-The workflow accepts `source_ip`, `target_ip` and `authorized_network` dynamically. The target must belong to the supplied authorised CIDR network before the scan is initiated. The authorisation control is a core safety boundary and must not be bypassed.
+The workflow accepts `source_ip`, `target_ip` and `authorized_network` dynamically and performs a CIDR membership check before scanning. **Important limitation:** the reviewed workflow and Flask API both take the authorised network from the incoming request; it is not an independently trusted server-side allowlist. The legacy implementation must remain restricted to an isolated, authorised lab environment until server-side scope enforcement and API authentication are implemented. See [Security and responsible use](docs/security-and-responsible-use.md) and [Testing and validation](docs/testing-and-validation.md).
 
 ### Nmap integration through Flask
 
@@ -139,10 +139,10 @@ This repository is initially a documentation and portfolio record. Workflow expo
 Documentation:
 
 - [Architecture](docs/architecture.md) — system components and data flow.
+- [Visual architecture diagram](docs/architecture-diagram.md) — the workflow represented as a Mermaid flowchart.
 - [Development history](docs/development-history.md) — milestones and engineering decisions.
+- [Testing and validation](docs/testing-and-validation.md) — historical validation evidence, static-review findings and recommended regression tests.
 - [Security and responsible use](docs/security-and-responsible-use.md) — safeguards, limitations and safe operating principles.
-- `docs/devlog/` — dated development progress entries.
-- `examples/` — sanitised examples, if suitable for publication.
 
 ## Author
 
