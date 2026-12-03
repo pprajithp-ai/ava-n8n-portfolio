@@ -18,11 +18,13 @@ The documented workflow accepts assessment parameters at runtime:
 - **target_ip** — the system selected for assessment.
 - **authorized_network** — the explicitly authorised CIDR network.
 
-The workflow includes input validation followed by an authorisation stage before Nmap scanning. The target is required to belong to the supplied authorised network. The report describes this authorisation check as a security gate: invalid or unauthorised input should stop the assessment before active scanning.
+The workflow includes input validation followed by an authorisation stage before Nmap scanning. The target is compared with the authorised network supplied in the request. The report describes this check as a gate intended to stop invalid or out-of-scope requests before active scanning.
 
 The runtime-input design replaced network information that had previously been fixed in the Flask application. This made the assessment adaptable to changing lab networks without editing the application for each change.
 
-**Operational rule:** Do not bypass, remove or weaken the target-authorisation stage. An operator must provide a network scope that they are authorised to assess.
+**Important implementation limitation identified in the December 2026 review:** the `authorized_network` value is supplied by the caller and is used to make the authorisation decision. The reviewed Flask API repeats the same request-controlled check. A caller who can reach the API could potentially submit a broader network value. This is not an independently trusted server-side allowlist and must not be relied on as the sole authorisation control against untrusted callers.
+
+**Operational rule:** Do not bypass, remove or weaken the target-scope check. Before any use beyond an isolated lab, enforce the permitted CIDR scope from trusted server-side configuration or policy, authenticate callers, and validate that the requested target falls within that trusted scope.
 
 ## 3. Separation of workflow orchestration and scanning
 
@@ -30,7 +32,7 @@ The project uses a separate Python Flask service to expose Nmap scanning functio
 
 The Flask service provides health-check and scan functions. The scan function invokes Nmap service/version discovery and returns XML output for processing by the workflow.
 
-This separation makes the scanning component distinct from workflow orchestration. It does not, by itself, provide complete API security. The project report explicitly identifies stronger authentication and network controls for the scanning API as work still needed before broader deployment.
+This separation makes the scanning component distinct from workflow orchestration. It does not, by itself, provide complete API security. A static review of the active API source on 3 December 2026 found no request-authentication check on the scan route; the default bind address is `0.0.0.0`, which listens on all IPv4 interfaces. Keep the legacy API restricted to an isolated, authorised lab environment. Do not expose it to the public internet.
 
 ## 4. Credential and secret protection
 
