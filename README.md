@@ -143,6 +143,7 @@ Documentation:
 - [Development history](docs/development-history.md) — milestones and engineering decisions.
 - [Testing and validation](docs/testing-and-validation.md) — historical validation evidence, static-review findings and recommended regression tests.
 - [Security and responsible use](docs/security-and-responsible-use.md) — safeguards, limitations and safe operating principles.
+- [Workflow screenshots](screenshots/README.md) — sanitised visual evidence of the workflow and reporting stages.
 
 ## Author
 
