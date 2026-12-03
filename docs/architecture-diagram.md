@@ -37,7 +37,7 @@ flowchart TD
         MAIN --> JOIN
         JOIN --> PREP["Prepare Merge PDFs"]
         PREP --> MERGE["Merge PDFs"]
-        MERGE --> RENAME["Rename PDF"]
+        MERGE --> RENAME["Rename PDF1"]
         RENAME --> EMAIL["Notification"]
     end
 
