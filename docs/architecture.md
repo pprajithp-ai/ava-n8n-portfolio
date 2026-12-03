@@ -4,6 +4,8 @@ This document describes the architecture of the Automated Vulnerability Assessme
 
 It is an implementation overview, not a deployment guide. Credentials, internal addresses, workflow identifiers and private service configuration are intentionally excluded.
 
+See the [visual architecture diagram](architecture-diagram.md) for a flowchart of the exported node connections, and [testing and validation](testing-and-validation.md) for the evidence review and identified limitations.
+
 ## 1. Architectural overview
 
 AVA uses n8n as the workflow orchestrator. A separate Python Flask service provides controlled access to Nmap. The workflow processes the discovered service inventory, retrieves vulnerability information, evaluates applicability evidence, consolidates findings for AI-assisted interpretation, prepares PDF reports and sends the final report by email.
@@ -31,7 +33,7 @@ Webhook
       → Wait
       → NVD Vulnerability Lookup
       → Process CVE Results
-  → Validate CPE / Verifier
+  → Validate CPE / Version
   → Filter Applicable Findings
   → Aggregate Findings
   → AI Security Analysis
@@ -59,9 +61,9 @@ The workflow begins with a webhook request containing three runtime values:
 - target_ip — the system selected for assessment.
 - authorized_network — the explicitly authorised CIDR network.
 
-The input-validation and authorisation stages check the request before scanning. The target must fall within the supplied authorised network. The project moved these values from fixed local configuration into the request so the workflow could be used when the lab network changed.
+The input-validation and authorisation stages check the request before scanning. The target is compared with the authorised network carried in the request. The project moved these values from fixed local configuration into the request so the workflow could be used when the lab network changed.
 
-The authorisation check is a security boundary. The intended operating model is to stop the assessment when input is invalid or the target is outside the authorised network.
+**Security limitation identified during the December 2026 static review:** the authorised network is supplied by the same caller whose target is being checked. The reviewed Flask API uses that same request value for its membership check. This is a CIDR comparison, but it is not an independently trusted server-side allowlist and should not be described as a complete authorisation boundary. A secure successor should enforce permitted scope from trusted server-side configuration or policy and authenticate callers.
 
 ### 3.2 Network discovery
 
@@ -182,7 +184,7 @@ The architecture has several important trust boundaries:
 - **Reporting and delivery:** Reports can contain sensitive host, service and vulnerability details and must be protected.
 - **Credentials:** API keys and OAuth credentials must not be committed to source code, workflow exports or public documentation.
 
-The original report also identifies the need for stronger authentication and network controls around the scanning and monitoring APIs, and replacing the Flask development server with a production WSGI server before broader deployment.
+The original report also identifies the need for stronger authentication and network controls around the scanning and monitoring APIs, and replacing the Flask development server with a production WSGI server before broader deployment. A static review of the active Flask API source on 3 December 2026 additionally confirmed that the `/scan` route has no request-authentication check and that the default bind address is all IPv4 interfaces. Keep this legacy service isolated; do not expose it to the public internet.
 
 ## 7. Reported limitations and future improvements
 
